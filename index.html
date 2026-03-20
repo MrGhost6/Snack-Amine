@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Snack Amine | سناك أمين | Fruits de Mer – Casablanca</title>
+<meta name="description" content="Snack Amine – Le meilleur restaurant de fruits de mer à Casablanca. Poissons frais, friture mixte, crevettes. Fresh seafood in Casablanca, Morocco." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Tajawal:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+/* ===== CSS VARIABLES ===== */
+:root {
+  --ocean-deep: #0a1628;
+  --ocean-mid: #0d2444;
+  --ocean-blue: #1a4a7a;
+  --teal: #0e8a8a;
+  --teal-light: #14b8a6;
+  --aqua: #22d3ee;
+  --gold: #c9a227;
+  --gold-light: #f0c957;
+  --cream: #fef9f0;
+  --white: #ffffff;
+  --text-dark: #0f172a;
+  --text-mid: #334155;
+  --text-light: #94a3b8;
+  --glass: rgba(255,255,255,0.07);
+  --glass-border: rgba(255,255,255,0.15);
+  --section-pad: 100px 0;
+  --radius: 16px;
+  --shadow-glow: 0 0 40px rgba(14,138,138,0.3);
+  --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+
+  /* light mode overrides */
+  --bg-primary: var(--ocean-deep);
+  --bg-secondary: var(--ocean-mid);
+  --text-primary: var(--white);
+  --text-secondary: rgba(255,255,255,0.75);
+  --card-bg: rgba(255,255,255,0.05);
+  --card-border: rgba(255,255,255,0.1);
+  --navbar-bg: rgba(10,22,40,0.95);
+}
+
+[data-theme="light"] {
+  --bg-primary: #f0f9ff;
+  --bg-secondary: #e0f2fe;
+  --text-primary: #0a1628;
+  --text-secondary: #334155;
+  --card-bg: rgba(255,255,255,0.9);
+  --card-border: rgba(14,138,138,0.2);
+  --navbar-bg: rgba(240,249,255,0.97);
+  --glass: rgba(255,255,255,0.7);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+[lang="ar"] body, body[dir="rtl"] { font-family: 'Tajawal', sans-serif; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+section { padding: var(--section-pad); }
+.section-tag {
+  display: inline-block; font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 3px; text-transform: uppercase;
+  color: var(--teal-light); margin-bottom: 12px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900; line-height: 1.15;
+  color: var(--text-primary); margin-bottom: 16px;
+}
+[dir="rtl"] .section-title { font-family: 'Tajawal', sans-serif; font-weight: 700; }
+.section-sub { font-size: 1.05rem; color: var(--text-secondary); max-width: 560px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 32px; border-radius: 50px;
+  font-size: 0.95rem; font-weight: 600; cursor: pointer;
+  border: none; transition: var(--transition); white-space: nowrap;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--teal), var(--ocean-blue));
+  color: white; box-shadow: 0 4px 24px rgba(14,138,138,0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(14,138,138,0.6); }
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--ocean-deep);
+}
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,162,39,0.5); }
+.btn-outline {
+  background: transparent;
+  border: 2px solid var(--glass-border);
+  color: var(--text-primary);
+  backdrop-filter: blur(8px);
+}
+.btn-outline:hover { border-color: var(--teal-light); color: var(--teal-light); }
+
+/* ===== OCEAN WAVE DIVIDER ===== */
+.wave-divider { width: 100%; overflow: hidden; line-height: 0; }
+.wave-divider svg { display: block; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--ocean-deep); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+/* ===== NAVBAR ===== */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--navbar-bg);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--card-border);
+  transition: var(--transition);
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px; gap: 24px;
+}
+.logo-wrap { display: flex; align-items: center; gap: 12px; }
+.logo-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--teal), var(--ocean-blue));
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+}
+.logo-text { line-height: 1.2; }
+.logo-en { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; color: var(--text-primary); }
+.logo-ar { font-family: 'Tajawal', sans-serif; font-size: 0.8rem; color: var(--teal-light); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a {
+  font-size: 0.9rem; font-weight: 500; color: var(--text-secondary);
+  position: relative; transition: color 0.2s;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 2px; background: var(--teal-light);
+  transform: scaleX(0); transition: transform 0.2s;
+}
+.nav-links a:hover { color: var(--text-primary); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.lang-switcher { display: flex; gap: 4px; }
+.lang-btn {
+  padding: 5px 10px; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
+  cursor: pointer; border: 1px solid var(--card-border);
+  background: transparent; color: var(--text-secondary);
+  transition: var(--transition);
+}
+.lang-btn.active, .lang-btn:hover {
+  background: var(--teal); color: white; border-color: var(--teal);
+}
+.theme-btn {
+  width: 38px; height: 38px; border-radius: 10px;
+  border: 1px solid var(--card-border); background: var(--card-bg);
+  cursor: pointer; font-size: 1.1rem; display: flex; align-items: center;
+  justify-content: center; transition: var(--transition); color: var(--text-primary);
+}
+.theme-btn:hover { background: var(--teal); border-color: var(--teal); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 8px; background: none; border: none;
+}
+.hamburger span {
+  width: 24px; height: 2px; background: var(--text-primary);
+  transition: var(--transition); display: block;
+}
+.mobile-menu {
+  display: none; flex-direction: column; gap: 0;
+  background: var(--navbar-bg); border-top: 1px solid var(--card-border);
+  padding: 16px 24px 24px; backdrop-filter: blur(20px);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  padding: 12px 0; font-size: 1rem; font-weight: 500;
+  color: var(--text-secondary); border-bottom: 1px solid var(--card-border);
+  transition: color 0.2s;
+}
+.mobile-menu a:hover { color: var(--teal-light); }
+.mobile-lang { display: flex; gap: 8px; padding-top: 16px; }
+
+/* ===== HERO ===== */
+#hero {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: center; overflow: hidden;
+  background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-mid) 50%, #0d3a5c 100%);
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(14,138,138,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 80% at 20% 70%, rgba(26,74,122,0.25) 0%, transparent 70%);
+}
+.hero-waves {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 1; opacity: 0.4;
+}
+/* Animated bubbles */
+.bubbles { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bubble {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(34,211,238,0.3), rgba(14,138,138,0.05));
+  border: 1px solid rgba(34,211,238,0.2);
+  animation: floatBubble linear infinite;
+}
+@keyframes floatBubble {
+  0% { transform: translateY(110vh) scale(0.8); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+}
+.hero-content { position: relative; z-index: 2; max-width: 700px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(14,138,138,0.2); border: 1px solid rgba(14,138,138,0.4);
+  border-radius: 50px; padding: 8px 20px;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--teal-light); margin-bottom: 28px;
+  backdrop-filter: blur(8px);
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 900; line-height: 1.1;
+  color: white; margin-bottom: 8px;
+}
+[dir="rtl"] .hero-title { font-family: 'Tajawal', sans-serif; font-weight: 700; }
+.hero-title .accent { color: var(--teal-light); font-style: italic; }
+.hero-title .gold-text { color: var(--gold-light); }
+.hero-subtitle {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  color: rgba(255,255,255,0.65); margin-bottom: 24px;
+}
+[dir="rtl"] .hero-subtitle { font-family: 'Tajawal', sans-serif; font-style: normal; }
+.hero-desc {
+  font-size: 1.1rem; color: rgba(255,255,255,0.75);
+  max-width: 520px; margin-bottom: 40px; line-height: 1.7;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+.hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 700; color: var(--teal-light);
+  display: block;
+}
+.stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.55); letter-spacing: 1px; }
+.hero-fish {
+  position: absolute; right: -40px; top: 50%; transform: translateY(-50%);
+  width: min(500px, 45vw); z-index: 2; opacity: 0.9;
+  animation: fishFloat 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes fishFloat {
+  0%, 100% { transform: translateY(-50%) translateX(0) rotate(-2deg); }
+  50% { transform: translateY(calc(-50% - 20px)) translateX(-10px) rotate(2deg); }
+}
+/* Hero fish SVG scene */
+.fish-scene { position: absolute; right: 0; top: 0; bottom: 0; width: 50%; z-index: 1; pointer-events: none; }
+@media(max-width:768px) { .fish-scene { display: none; } }
+
+/* ===== DAILY SPECIAL BANNER ===== */
+.special-banner {
+  background: linear-gradient(90deg, var(--gold), var(--teal), var(--gold));
+  background-size: 200% 100%;
+  animation: shimmerBanner 4s linear infinite;
+  color: var(--ocean-deep); text-align: center;
+  padding: 12px 24px; font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 1px; position: relative; z-index: 999;
+  margin-top: 72px;
+}
+@keyframes shimmerBanner {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.special-banner .close-banner {
+  position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+  cursor: pointer; font-size: 1.2rem; background: none; border: none; color: var(--ocean-deep);
+}
+[dir="rtl"] .special-banner .close-banner { right: auto; left: 20px; }
+
+/* ===== HIGHLIGHTS ===== */
+#highlights {
+  padding: 80px 0;
+  background: var(--bg-secondary);
+}
+.highlights-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.highlight-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 36px 28px;
+  text-align: center; transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+.highlight-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--aqua));
+  transform: scaleX(0); transition: transform 0.4s;
+}
+.highlight-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-glow); }
+.highlight-card:hover::before { transform: scaleX(1); }
+.highlight-icon { font-size: 3rem; margin-bottom: 16px; }
+.highlight-card h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); }
+.highlight-card p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; }
+
+/* ===== MENU ===== */
+#menu { background: var(--bg-primary); }
+.menu-header { text-align: center; margin-bottom: 52px; }
+.menu-header .section-sub { margin: 0 auto; }
+.menu-tabs {
+  display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 44px;
+}
+.tab-btn {
+  padding: 10px 24px; border-radius: 50px;
+  font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  border: 1.5px solid var(--card-border);
+  background: var(--card-bg); color: var(--text-secondary);
+  transition: var(--transition); display: flex; align-items: center; gap: 8px;
+  backdrop-filter: blur(8px);
+}
+.tab-btn.active, .tab-btn:hover {
+  background: linear-gradient(135deg, var(--teal), var(--ocean-blue));
+  border-color: var(--teal); color: white;
+  box-shadow: 0 4px 20px rgba(14,138,138,0.35);
+}
+.menu-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;
+}
+.menu-item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: var(--transition);
+  display: none;
+}
+.menu-item.visible { display: block; }
+.menu-item:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
+.menu-img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  background: linear-gradient(135deg, var(--ocean-blue), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; overflow: hidden; position: relative;
+}
+.menu-img-emoji {
+  width: 100%; aspect-ratio: 4/3;
+  background: linear-gradient(135deg, var(--ocean-mid), var(--ocean-blue), rgba(14,138,138,0.6));
+  display: flex; align-items: center; justify-content: center; font-size: 4.5rem;
+  position: relative; overflow: hidden;
+}
+.menu-img-emoji::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,22,40,0.6), transparent);
+}
+.menu-body { padding: 20px; }
+.menu-cat-badge {
+  display: inline-block; font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--teal-light); margin-bottom: 8px;
+}
+.menu-name { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.menu-name-sub { font-size: 0.82rem; color: var(--teal-light); margin-bottom: 8px; font-style: italic; }
+.menu-desc { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 16px; }
+.menu-footer { display: flex; align-items: center; justify-content: space-between; }
+.menu-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; font-weight: 700; color: var(--gold);
+}
+.menu-price span { font-size: 0.8rem; font-weight: 400; color: var(--text-secondary); }
+.menu-badge {
+  font-size: 0.72rem; font-weight: 700; padding: 4px 10px;
+  border-radius: 20px; background: rgba(14,138,138,0.2);
+  border: 1px solid rgba(14,138,138,0.4); color: var(--teal-light);
+}
+.popular-badge {
+  background: rgba(201,162,39,0.2); border-color: rgba(201,162,39,0.4); color: var(--gold-light);
+}
+
+/* ===== GALLERY ===== */
+#gallery { background: var(--bg-secondary); }
+.gallery-header { text-align: center; margin-bottom: 52px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 180px);
+  gap: 16px;
+}
+.gallery-item {
+  border-radius: 12px; overflow: hidden; cursor: pointer;
+  position: relative; background: var(--ocean-mid);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.gallery-item:hover { transform: scale(1.02); box-shadow: 0 16px 40px rgba(0,0,0,0.4); z-index: 2; }
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(5) { grid-column: span 2; }
+.gallery-item-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem; position: relative;
+  background: linear-gradient(135deg, var(--ocean-mid), var(--ocean-blue));
+}
+.gallery-item-inner.g1 { background: linear-gradient(135deg, #0d3a5c, #0a6060); font-size: 5rem; }
+.gallery-item-inner.g2 { background: linear-gradient(135deg, #0e3d1e, #0a6060); }
+.gallery-item-inner.g3 { background: linear-gradient(135deg, #3d1a0a, #6b2e0a); }
+.gallery-item-inner.g4 { background: linear-gradient(135deg, #1a0a3d, #0a2a6b); }
+.gallery-item-inner.g5 { background: linear-gradient(135deg, #0d2444, #0e5555); font-size: 4.5rem; }
+.gallery-item-inner.g6 { background: linear-gradient(135deg, #2a1a0a, #6b4a0a); }
+.gallery-item-inner.g7 { background: linear-gradient(135deg, #0a2a1a, #0a5a4a); }
+.gallery-overlay {
+  position: absolute; inset: 0; background: rgba(10,22,40,0);
+  display: flex; align-items: flex-end; padding: 16px;
+  transition: background 0.3s;
+}
+.gallery-item:hover .gallery-overlay { background: rgba(10,22,40,0.5); }
+.gallery-label {
+  font-size: 0.85rem; font-weight: 600; color: white;
+  opacity: 0; transform: translateY(8px); transition: var(--transition);
+}
+.gallery-item:hover .gallery-label { opacity: 1; transform: translateY(0); }
+
+/* ===== POPULAR ===== */
+#popular { background: var(--bg-primary); }
+.popular-header { text-align: center; margin-bottom: 52px; }
+.popular-scroll {
+  display: flex; gap: 24px; overflow-x: auto;
+  padding-bottom: 16px; scrollbar-width: thin;
+  scrollbar-color: var(--teal) transparent;
+}
+.popular-card {
+  min-width: 240px; background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius); overflow: hidden;
+  flex-shrink: 0; transition: var(--transition);
+}
+.popular-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-glow); }
+.popular-emoji {
+  height: 160px; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; position: relative;
+}
+.popular-card-body { padding: 16px; }
+.popular-card-body h4 { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.popular-card-body p { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 12px; }
+.popular-card-footer { display: flex; justify-content: space-between; align-items: center; }
+.stars { color: var(--gold); font-size: 0.85rem; }
+
+/* ===== REVIEWS ===== */
+#reviews { background: var(--bg-secondary); }
+.reviews-header { text-align: center; margin-bottom: 52px; }
+.rating-overview {
+  display: flex; align-items: center; justify-content: center; gap: 32px;
+  margin-bottom: 52px; flex-wrap: wrap;
+}
+.rating-big {
+  text-align: center;
+}
+.rating-num {
+  font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900;
+  color: var(--gold); line-height: 1;
+}
+.rating-stars { font-size: 1.6rem; color: var(--gold); margin-bottom: 4px; }
+.rating-count { font-size: 0.85rem; color: var(--text-secondary); }
+.rating-bars { flex: 1; max-width: 360px; }
+.rating-bar-row {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+}
+.rating-bar-row span:first-child { width: 48px; font-size: 0.85rem; color: var(--text-secondary); flex-shrink: 0; }
+.rating-bar-track {
+  flex: 1; height: 8px; background: var(--card-bg);
+  border-radius: 4px; overflow: hidden;
+}
+.rating-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal), var(--gold));
+  border-radius: 4px;
+  transition: width 1.5s ease;
+}
+.rating-bar-row span:last-child { width: 28px; font-size: 0.8rem; color: var(--text-secondary); text-align: right; }
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;
+}
+.review-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: var(--radius); padding: 28px;
+  transition: var(--transition); position: relative; overflow: hidden;
+}
+.review-card::before {
+  content: '"'; font-family: 'Playfair Display', serif;
+  font-size: 6rem; color: var(--teal); opacity: 0.1;
+  position: absolute; top: -10px; right: 20px; line-height: 1;
+}
+[dir="rtl"] .review-card::before { right: auto; left: 20px; }
+.review-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+.review-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.review-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--ocean-blue));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; font-weight: 700; color: white; flex-shrink: 0;
+}
+.review-meta h4 { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+.review-meta p { font-size: 0.8rem; color: var(--text-secondary); }
+.review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 12px; }
+.review-text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; font-style: italic; }
+.google-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.75rem; color: var(--text-light); margin-top: 16px;
+}
+
+/* ===== ABOUT ===== */
+#about { background: var(--bg-primary); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-visual {
+  position: relative;
+}
+.about-main-img {
+  width: 100%; aspect-ratio: 4/5; border-radius: 20px;
+  background: linear-gradient(135deg, var(--ocean-mid), var(--teal));
+  display: flex; align-items: center; justify-content: center; font-size: 8rem;
+  position: relative; overflow: hidden;
+}
+.about-main-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top right, rgba(10,22,40,0.5), transparent);
+}
+.about-badge-float {
+  position: absolute; bottom: -20px; right: -20px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--ocean-deep); border-radius: var(--radius);
+  padding: 20px 24px; text-align: center; box-shadow: 0 16px 40px rgba(201,162,39,0.4);
+  min-width: 140px;
+}
+[dir="rtl"] .about-badge-float { right: auto; left: -20px; }
+.about-badge-float .big-num {
+  font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900;
+  color: var(--ocean-deep); line-height: 1;
+}
+.about-badge-float p { font-size: 0.8rem; font-weight: 700; color: var(--ocean-mid); }
+.about-content .section-sub { margin-bottom: 32px; }
+.about-points { margin-bottom: 36px; }
+.about-point { display: flex; gap: 16px; margin-bottom: 20px; }
+.point-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  background: rgba(14,138,138,0.15); border: 1px solid rgba(14,138,138,0.3);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.point-text h4 { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+.point-text p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* ===== CONTACT ===== */
+#contact { background: var(--bg-secondary); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+.contact-info { }
+.contact-item {
+  display: flex; gap: 16px; margin-bottom: 28px; align-items: flex-start;
+}
+.contact-icon {
+  width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--teal), var(--ocean-blue));
+  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+}
+.contact-item-text h4 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--teal-light); margin-bottom: 4px; }
+.contact-item-text p { color: var(--text-secondary); font-size: 0.95rem; }
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; }
+.hours-row { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.hours-row .day { color: var(--text-secondary); }
+.hours-row .time { color: var(--teal-light); font-weight: 600; }
+.whatsapp-btn {
+  display: flex; align-items: center; gap: 10px;
+  background: #25d366; color: white; border-radius: 12px;
+  padding: 14px 24px; font-weight: 700; font-size: 1rem;
+  transition: var(--transition); margin-top: 8px; width: fit-content;
+}
+.whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+.map-placeholder {
+  width: 100%; height: 260px; border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--ocean-mid), var(--ocean-blue));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; margin-top: 20px; position: relative; overflow: hidden;
+  border: 1px solid var(--card-border);
+}
+.map-placeholder::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 10 C20 10 12 18 12 28 C12 42 30 54 30 54 C30 54 48 42 48 28 C48 18 40 10 30 10Z' fill='none' stroke='%230e8a8a' stroke-width='2' opacity='0.4'/%3E%3Ccircle cx='30' cy='28' r='6' fill='%230e8a8a' opacity='0.6'/%3E%3C/svg%3E") center/80px no-repeat,
+  repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(14,138,138,0.1) 50px),
+  repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(14,138,138,0.1) 50px);
+}
+.contact-form-wrap { }
+.form-title { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); margin-bottom: 24px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+.form-control {
+  width: 100%; padding: 13px 18px; border-radius: 12px;
+  border: 1.5px solid var(--card-border); background: var(--card-bg);
+  color: var(--text-primary); font-size: 0.95rem; font-family: inherit;
+  transition: border-color 0.2s;
+  backdrop-filter: blur(8px);
+}
+.form-control:focus {
+  outline: none; border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(14,138,138,0.15);
+}
+textarea.form-control { resize: vertical; min-height: 120px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-success {
+  display: none; background: rgba(14,138,138,0.15);
+  border: 1px solid var(--teal); border-radius: 12px;
+  padding: 16px 20px; color: var(--teal-light);
+  font-weight: 600; text-align: center; margin-top: 16px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--ocean-deep); border-top: 1px solid var(--card-border);
+  padding: 60px 0 32px;
+}
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+.footer-brand p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; margin: 16px 0 24px; }
+.social-links { display: flex; gap: 12px; }
+.social-link {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid var(--card-border); display: flex; align-items: center;
+  justify-content: center; font-size: 1.1rem; transition: var(--transition);
+  color: var(--text-secondary);
+}
+.social-link:hover { background: var(--teal); border-color: var(--teal); color: white; }
+.footer-col h4 {
+  font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--teal-light); margin-bottom: 16px;
+}
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { font-size: 0.9rem; color: var(--text-secondary); transition: color 0.2s; }
+.footer-col ul li a:hover { color: var(--text-primary); }
+.footer-bottom {
+  border-top: 1px solid var(--card-border); padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: gap;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 0.85rem; color: var(--text-secondary); }
+
+/* ===== FLOATING BUTTONS ===== */
+.float-buttons {
+  position: fixed; bottom: 32px; right: 32px;
+  display: flex; flex-direction: column; gap: 12px; z-index: 900;
+}
+[dir="rtl"] .float-buttons { right: auto; left: 32px; }
+.float-btn {
+  width: 56px; height: 56px; border-radius: 50%; border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; cursor: pointer; transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.float-wa { background: #25d366; color: white; }
+.float-wa:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+.float-call { background: linear-gradient(135deg, var(--teal), var(--ocean-blue)); color: white; }
+.float-call:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(14,138,138,0.6); }
+.float-top { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-primary); }
+.float-top:hover { background: var(--teal); color: white; }
+.float-pulse {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: #25d366; animation: pulse 2s ease-out infinite; z-index: -1;
+}
+@keyframes pulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(1.8); opacity: 0; } }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 1024px) {
+  .about-grid { grid-template-columns: 1fr; gap: 48px; }
+  .about-visual { max-width: 500px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+}
+@media(max-width: 768px) {
+  :root { --section-pad: 72px 0; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .highlights-grid { grid-template-columns: 1fr; }
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(5) {
+    grid-column: span 2;
+  }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+  .about-badge-float { right: 0; bottom: -16px; }
+  [dir="rtl"] .about-badge-float { left: 0; right: auto; }
+}
+@media(max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(5) { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .float-buttons { bottom: 20px; right: 20px; }
+  [dir="rtl"] .float-buttons { right: auto; left: 20px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* ===== RTL OVERRIDES ===== */
+[dir="rtl"] .hero-stats { flex-direction: row-reverse; }
+[dir="rtl"] .nav-links { flex-direction: row-reverse; }
+[dir="rtl"] .contact-item { flex-direction: row; }
+[dir="rtl"] .about-point { flex-direction: row; }
+
+/* ===== SECTION SEPARATOR ===== */
+.sep {
+  height: 1px; background: linear-gradient(90deg, transparent, var(--teal), transparent);
+  margin: 0 auto; max-width: 600px;
+}
+
+/* ===== LOADING ANIMATION ===== */
+.menu-item { animation: fadeInUp 0.4s ease both; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- FLOATING BUTTONS -->
+<div class="float-buttons">
+  <button class="float-btn float-wa" onclick="window.open('https://wa.me/212600000000','_blank')" title="WhatsApp">
+    <div class="float-pulse"></div>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+  </button>
+  <button class="float-btn float-call" onclick="window.location.href='tel:+212600000000'" title="Call">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.06 13.52a19.79 19.79 0 01-3.07-8.67A2 2 0 012 2.84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 10.61a16 16 0 006.29 6.29l1.14-1.14a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 18v-1.08z"/></svg>
+  </button>
+  <button class="float-btn float-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="logo-wrap">
+        <div class="logo-icon">🐟</div>
+        <div class="logo-text">
+          <div class="logo-en">Snack Amine</div>
+          <div class="logo-ar">سناك أمين</div>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero" data-i18n="nav.home">Accueil</a></li>
+        <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Galerie</a></li>
+        <li><a href="#reviews" data-i18n="nav.reviews">Avis</a></li>
+        <li><a href="#about" data-i18n="nav.about">À Propos</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn" onclick="setLang('ar')">AR</button>
+          <button class="lang-btn active" onclick="setLang('fr')">FR</button>
+          <button class="lang-btn" onclick="setLang('en')">EN</button>
+        </div>
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+        <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero" onclick="toggleMenu()" data-i18n="nav.home">Accueil</a>
+      <a href="#menu" onclick="toggleMenu()" data-i18n="nav.menu">Menu</a>
+      <a href="#gallery" onclick="toggleMenu()" data-i18n="nav.gallery">Galerie</a>
+      <a href="#reviews" onclick="toggleMenu()" data-i18n="nav.reviews">Avis</a>
+      <a href="#about" onclick="toggleMenu()" data-i18n="nav.about">À Propos</a>
+      <a href="#contact" onclick="toggleMenu()" data-i18n="nav.contact">Contact</a>
+      <div class="mobile-lang">
+        <button class="lang-btn" onclick="setLang('ar');toggleMenu()">AR</button>
+        <button class="lang-btn active" onclick="setLang('fr');toggleMenu()">FR</button>
+        <button class="lang-btn" onclick="setLang('en');toggleMenu()">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- SPECIAL BANNER -->
+<div class="special-banner" id="specialBanner">
+  <span id="bannerText">🌟 Spécial du Jour: Friture Mixte Géante – Livraison gratuite à Casablanca! 🎣</span>
+  <button class="close-banner" onclick="document.getElementById('specialBanner').style.display='none'">✕</button>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <!-- Bubbles -->
+  <div class="bubbles" id="bubbles"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🐠</span>
+        <span data-i18n="hero.badge">Fruits de Mer Frais · Casablanca</span>
+      </div>
+      <h1 class="hero-title">
+        <span data-i18n="hero.title1">Poissons Frais,</span><br>
+        <span class="accent" data-i18n="hero.title2">Saveurs Authentiques</span>
+      </h1>
+      <p class="hero-subtitle" data-i18n="hero.subtitle">L'océan dans votre assiette.</p>
+      <p class="hero-desc" data-i18n="hero.desc">
+        Depuis des années, Snack Amine vous propose les meilleurs fruits de mer de Casablanca. Friture mixte, poissons grillés, crevettes fraîches — un festin de l'Atlantique à chaque visite.
+      </p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">
+          <span>🍽️</span>
+          <span data-i18n="hero.cta1">Voir le Menu</span>
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          <span>📞</span>
+          <span data-i18n="hero.cta2">Nous Contacter</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">15+</span>
+          <span class="stat-label" data-i18n="hero.stat1">Ans d'expérience</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3.7★</span>
+          <span class="stat-label" data-i18n="hero.stat2">Avis Google</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label" data-i18n="hero.stat3">Frais chaque jour</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Animated fish scene -->
+  <div class="fish-scene">
+    <svg viewBox="0 0 500 600" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;opacity:0.85">
+      <defs>
+        <radialGradient id="fishGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#0e8a8a" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#0a1628" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="fishBody" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#22d3ee"/>
+          <stop offset="100%" stop-color="#0e8a8a"/>
+        </linearGradient>
+        <linearGradient id="fishBody2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f0c957"/>
+          <stop offset="100%" stop-color="#c9a227"/>
+        </linearGradient>
+        <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- Glow bg -->
+      <ellipse cx="250" cy="300" rx="200" ry="250" fill="url(#fishGlow)"/>
+      <!-- Big fish -->
+      <g transform="translate(60,200)" filter="url(#glow)" style="animation:fishFloat 6s ease-in-out infinite">
+        <path d="M80 60 C160 30 280 50 320 80 C280 110 160 130 80 100 Z" fill="url(#fishBody)" opacity="0.9"/>
+        <path d="M80 80 L40 50 L50 80 L40 110 Z" fill="url(#fishBody)" opacity="0.8"/>
+        <circle cx="290" cy="78" r="8" fill="white" opacity="0.9"/>
+        <circle cx="292" cy="78" r="4" fill="#0a1628"/>
+        <path d="M140 50 L160 40 L170 55 Z" fill="rgba(34,211,238,0.5)"/>
+        <path d="M190 48 L210 36 L220 51 Z" fill="rgba(34,211,238,0.4)"/>
+        <path d="M240 50 L260 38 L270 53 Z" fill="rgba(34,211,238,0.35)"/>
+        <path d="M130 100 L145 115 L155 100 Z" fill="rgba(34,211,238,0.4)"/>
+        <path d="M185 105 L200 120 L210 105 Z" fill="rgba(34,211,238,0.35)"/>
+      </g>
+      <!-- Small fish 1 -->
+      <g transform="translate(200,100)" style="animation:fishFloat 4s 1s ease-in-out infinite">
+        <path d="M30 20 C65 10 110 15 125 25 C110 35 65 40 30 30 Z" fill="url(#fishBody2)" opacity="0.7"/>
+        <path d="M30 25 L10 15 L15 25 L10 35 Z" fill="url(#fishBody2)" opacity="0.7"/>
+        <circle cx="115" cy="24" r="4" fill="white" opacity="0.9"/>
+        <circle cx="116" cy="24" r="2" fill="#0a1628"/>
+      </g>
+      <!-- Small fish 2 -->
+      <g transform="translate(100,420)" style="animation:fishFloat 5s 2s ease-in-out infinite">
+        <path d="M25 15 C55 5 90 12 100 20 C90 28 55 32 25 24 Z" fill="#14b8a6" opacity="0.6"/>
+        <path d="M25 20 L8 12 L12 20 L8 28 Z" fill="#14b8a6" opacity="0.6"/>
+        <circle cx="92" cy="19" r="3" fill="white" opacity="0.8"/>
+      </g>
+      <!-- Bubbles -->
+      <circle cx="300" cy="150" r="6" stroke="#22d3ee" stroke-width="1.5" fill="none" opacity="0.5" style="animation:bubbleRise 3s 0.5s ease-in infinite"/>
+      <circle cx="350" cy="200" r="4" stroke="#22d3ee" stroke-width="1" fill="none" opacity="0.4" style="animation:bubbleRise 3.5s 1s ease-in infinite"/>
+      <circle cx="270" cy="320" r="8" stroke="#0e8a8a" stroke-width="1.5" fill="none" opacity="0.3" style="animation:bubbleRise 4s 0s ease-in infinite"/>
+      <!-- Seaweed -->
+      <path d="M420 600 C430 560 410 520 425 480 C440 440 415 400 430 360" stroke="#0e5555" stroke-width="8" fill="none" stroke-linecap="round" opacity="0.4"/>
+      <path d="M460 600 C448 555 465 510 448 470 C432 430 450 385 440 340" stroke="#0d4040" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.35"/>
+      <!-- Sea floor -->
+      <path d="M0 550 Q100 530 200 545 Q300 558 400 540 Q450 532 500 548 L500 600 L0 600 Z" fill="rgba(10,22,40,0.5)"/>
+      <!-- Stars -->
+      <circle cx="150" cy="80" r="1.5" fill="white" opacity="0.7"/>
+      <circle cx="380" cy="60" r="1" fill="white" opacity="0.5"/>
+      <circle cx="430" cy="130" r="1.5" fill="white" opacity="0.6"/>
+      <circle cx="480" cy="90" r="1" fill="white" opacity="0.4"/>
+    </svg>
+  </div>
+  <div class="hero-waves">
+    <svg viewBox="0 0 1440 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="height:80px;width:100%">
+      <path d="M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z" fill="rgba(10,22,40,0.8)"/>
+      <path d="M0,80 C360,40 720,100 1080,60 C1260,40 1380,70 1440,80 L1440,120 L0,120 Z" fill="var(--bg-secondary)" opacity="0.6"/>
+    </svg>
+  </div>
+  <style>
+    @keyframes bubbleRise { 0%{transform:translateY(0);opacity:0.5} 100%{transform:translateY(-80px);opacity:0} }
+  </style>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section id="highlights">
+  <div class="container">
+    <div class="highlights-grid">
+      <div class="highlight-card reveal">
+        <div class="highlight-icon">🐟</div>
+        <h3 data-i18n="hl.fish.title">Poissons Frais</h3>
+        <p data-i18n="hl.fish.desc">Arrivage direct chaque matin depuis l'Atlantique. Grillé, frit ou à la vapeur selon votre goût.</p>
+      </div>
+      <div class="highlight-card reveal">
+        <div class="highlight-icon">🍤</div>
+        <h3 data-i18n="hl.friture.title">Friture Mixte</h3>
+        <p data-i18n="hl.friture.desc">Notre spécialité maison. Un mélange généreux de crevettes, calamars et poissons dorés à la perfection.</p>
+      </div>
+      <div class="highlight-card reveal">
+        <div class="highlight-icon">🦐</div>
+        <h3 data-i18n="hl.shrimp.title">Crevettes & Spécials</h3>
+        <p data-i18n="hl.shrimp.desc">Crevettes royales fraîches préparées selon les recettes marocaines traditionnelles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="container">
+    <div class="menu-header reveal">
+      <span class="section-tag" data-i18n="menu.tag">Notre Menu</span>
+      <h2 class="section-title" data-i18n="menu.title">Découvrez Nos Saveurs</h2>
+      <p class="section-sub" data-i18n="menu.sub">Des recettes authentiques, des produits frais, et une passion pour la mer — à chaque plat.</p>
+    </div>
+    <div class="menu-tabs reveal">
+      <button class="tab-btn active" data-cat="all">
+        <span>🌊</span> <span data-i18n="menu.tab.all">Tous les Plats</span>
+      </button>
+      <button class="tab-btn" data-cat="poissons">
+        <span>🐟</span> <span data-i18n="menu.tab.fish">Poissons</span>
+      </button>
+      <button class="tab-btn" data-cat="friture">
+        <span>🍤</span> <span data-i18n="menu.tab.friture">Friture</span>
+      </button>
+      <button class="tab-btn" data-cat="crevettes">
+        <span>🦐</span> <span data-i18n="menu.tab.shrimp">Crevettes</span>
+      </button>
+      <button class="tab-btn" data-cat="desserts">
+        <span>🍰</span> <span data-i18n="menu.tab.desserts">Desserts</span>
+      </button>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <!-- Menu items injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header reveal">
+      <span class="section-tag" data-i18n="gallery.tag">Galerie</span>
+      <h2 class="section-title" data-i18n="gallery.title">Une Expérience Visuelle</h2>
+      <p class="section-sub" data-i18n="gallery.sub">Chaque plat est une œuvre. Découvrez l'atmosphère de Snack Amine.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-item">
+        <div class="gallery-item-inner g1">🐟</div>
+        <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal.l1">Plateau de Fruits de Mer</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-inner g2">🦐</div>
+        <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal.l2">Crevettes Royales</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-inner g3">🍤</div>
+        <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal.l3">Friture Mixte</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-inner g4">🦑</div>
+        <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal.l4">Calamars Grillés</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-inner g5">🌊</div>
+        <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal.l5">L'ambiance de Snack Amine</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-inner g6">🍰</div>
+        <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal.l6">Cheesecake Maison</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-item-inner g7">👨‍🍳</div>
+        <div class="gallery-overlay"><span class="gallery-label" data-i18n="gal.l7">Notre Cuisine</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR -->
+<section id="popular">
+  <div class="container">
+    <div class="popular-header reveal">
+      <span class="section-tag" data-i18n="pop.tag">Tendances</span>
+      <h2 class="section-title" data-i18n="pop.title">Les Plus Commandés</h2>
+    </div>
+    <div class="popular-scroll reveal">
+      <div class="popular-card">
+        <div class="popular-emoji" style="background:linear-gradient(135deg,#0d2444,#0e8a8a)">🍤</div>
+        <div class="popular-card-body">
+          <h4 data-i18n="pop.1.name">Friture Mixte Grande</h4>
+          <p data-i18n="pop.1.desc">La star de la maison</p>
+          <div class="popular-card-footer">
+            <span class="stars">★★★★☆</span>
+            <span class="menu-price">55 <span>MAD</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="popular-card">
+        <div class="popular-emoji" style="background:linear-gradient(135deg,#0d2444,#1a4a7a)">🦐</div>
+        <div class="popular-card-body">
+          <h4 data-i18n="pop.2.name">Crevettes Royales</h4>
+          <p data-i18n="pop.2.desc">Fraîches de l'Atlantique</p>
+          <div class="popular-card-footer">
+            <span class="stars">★★★★★</span>
+            <span class="menu-price">65 <span>MAD</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="popular-card">
+        <div class="popular-emoji" style="background:linear-gradient(135deg,#0d3a1e,#0a6060)">🐟</div>
+        <div class="popular-card-body">
+          <h4 data-i18n="pop.3.name">Sole Grillée</h4>
+          <p data-i18n="pop.3.desc">Légère et savoureuse</p>
+          <div class="popular-card-footer">
+            <span class="stars">★★★★☆</span>
+            <span class="menu-price">60 <span>MAD</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="popular-card">
+        <div class="popular-emoji" style="background:linear-gradient(135deg,#2a1a0a,#6b4a0a)">🍰</div>
+        <div class="popular-card-body">
+          <h4 data-i18n="pop.4.name">Cheesecake Maison</h4>
+          <p data-i18n="pop.4.desc">Douceur irrésistible</p>
+          <div class="popular-card-footer">
+            <span class="stars">★★★★★</span>
+            <span class="menu-price">25 <span>MAD</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="popular-card">
+        <div class="popular-emoji" style="background:linear-gradient(135deg,#1a0a3d,#0a2a6b)">🦑</div>
+        <div class="popular-card-body">
+          <h4 data-i18n="pop.5.name">Calamars Frits</h4>
+          <p data-i18n="pop.5.desc">Dorés à la perfection</p>
+          <div class="popular-card-footer">
+            <span class="stars">★★★★☆</span>
+            <span class="menu-price">45 <span>MAD</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <span class="section-tag" data-i18n="rev.tag">Avis Clients</span>
+      <h2 class="section-title" data-i18n="rev.title">Ce Que Disent Nos Clients</h2>
+    </div>
+    <div class="rating-overview reveal">
+      <div class="rating-big">
+        <div class="rating-num">3.7</div>
+        <div class="rating-stars">★★★★☆</div>
+        <div class="rating-count" data-i18n="rev.based">Basé sur 180+ avis Google</div>
+      </div>
+      <div class="rating-bars">
+        <div class="rating-bar-row">
+          <span>5 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:40%"></div></div>
+          <span>40%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>4 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:25%"></div></div>
+          <span>25%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>3 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:15%"></div></div>
+          <span>15%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>2 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:12%"></div></div>
+          <span>12%</span>
+        </div>
+        <div class="rating-bar-row">
+          <span>1 ★</span>
+          <div class="rating-bar-track"><div class="rating-bar-fill" style="width:8%"></div></div>
+          <span>8%</span>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid reveal" id="reviewsGrid">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-main-img">🌊</div>
+        <div class="about-badge-float">
+          <div class="big-num">15+</div>
+          <p data-i18n="about.badge">Ans de passion</p>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <span class="section-tag" data-i18n="about.tag">Notre Histoire</span>
+        <h2 class="section-title" data-i18n="about.title">L'Âme de l'Atlantique dans Votre Assiette</h2>
+        <p class="section-sub" data-i18n="about.sub">
+          Snack Amine est né d'une passion simple: offrir aux Casablancais les meilleurs fruits de mer, préparés avec soin et amour, à un prix juste.
+        </p>
+        <div class="about-points">
+          <div class="about-point">
+            <div class="point-icon">🐟</div>
+            <div class="point-text">
+              <h4 data-i18n="about.p1.title">Fraîcheur Garantie</h4>
+              <p data-i18n="about.p1.desc">Chaque matin, nous sélectionnons les meilleurs poissons directement auprès des pêcheurs locaux.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="point-icon">👨‍🍳</div>
+            <div class="point-text">
+              <h4 data-i18n="about.p2.title">Savoir-Faire Marocain</h4>
+              <p data-i18n="about.p2.desc">Des recettes transmises de génération en génération, préparées avec des épices marocaines authentiques.</p>
+            </div>
+          </div>
+          <div class="about-point">
+            <div class="point-icon">❤️</div>
+            <div class="point-text">
+              <h4 data-i18n="about.p3.title">Passion & Qualité</h4>
+              <p data-i18n="about.p3.desc">Chaque plat est préparé avec le même soin qu'on apporterait à sa propre famille.</p>
+            </div>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-primary" data-i18n="about.cta">Venez Nous Rendre Visite</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:52px" class="reveal">
+      <span class="section-tag" data-i18n="cont.tag">Contact</span>
+      <h2 class="section-title" data-i18n="cont.title">Venez Nous Voir</h2>
+      <p class="section-sub" style="margin:0 auto" data-i18n="cont.sub">Nous sommes là pour vous accueillir 7j/7 à Casablanca.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <h4 data-i18n="cont.addr.label">Adresse</h4>
+            <p data-i18n="cont.addr.val">Casablanca, Maroc<br>Quartier Hay Hassani</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <h4 data-i18n="cont.phone.label">Téléphone</h4>
+            <p><a href="tel:+212600000000" style="color:var(--teal-light)">+212 6 00 00 00 00</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-item-text">
+            <h4 data-i18n="cont.hours.label">Horaires d'ouverture</h4>
+            <div class="hours-grid">
+              <div class="hours-row"><span class="day" data-i18n="cont.h.lv">Lun – Ven</span><span class="time">09:00 – 22:00</span></div>
+              <div class="hours-row"><span class="day" data-i18n="cont.h.sd">Sam – Dim</span><span class="time">10:00 – 23:00</span></div>
+            </div>
+            <p style="font-size:0.8rem;color:var(--gold);margin-top:8px" data-i18n="cont.eid">⚠️ Horaires modifiés pendant l'Aïd</p>
+          </div>
+        </div>
+        <a href="https://wa.me/212600000000" target="_blank" class="whatsapp-btn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          <span data-i18n="cont.wa">Commandez sur WhatsApp</span>
+        </a>
+        <div class="map-placeholder">
+          <span style="position:relative;z-index:1;font-size:2.5rem">📍</span>
+        </div>
+      </div>
+      <div class="contact-form-wrap reveal">
+        <h3 class="form-title" data-i18n="form.title">Envoyez-nous un Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="form.name">Votre Nom</label>
+            <input type="text" class="form-control" id="fname" placeholder="Mohammed Alaoui" />
+          </div>
+          <div class="form-group">
+            <label data-i18n="form.phone">Téléphone</label>
+            <input type="tel" class="form-control" id="fphone" placeholder="+212 6..." />
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="form.subject">Sujet</label>
+          <input type="text" class="form-control" id="fsubject" placeholder="Réservation, Question..." />
+        </div>
+        <div class="form-group">
+          <label data-i18n="form.msg">Message</label>
+          <textarea class="form-control" id="fmsg" placeholder="Votre message..."></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="submitForm()" style="width:100%;justify-content:center">
+          <span>✉️</span>
+          <span data-i18n="form.send">Envoyer le Message</span>
+        </button>
+        <div class="form-success" id="formSuccess" data-i18n="form.success">
+          ✅ Message envoyé! Nous vous répondrons bientôt.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo-wrap" style="margin-bottom:0">
+          <div class="logo-icon">🐟</div>
+          <div class="logo-text">
+            <div class="logo-en">Snack Amine</div>
+            <div class="logo-ar">سناك أمين</div>
+          </div>
+        </div>
+        <p data-i18n="footer.desc">Le meilleur des fruits de mer à Casablanca. Fraîcheur, authenticité et passion depuis plus de 15 ans.</p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-link" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://wa.me/212600000000" class="social-link" title="WhatsApp">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.nav">Navigation</h4>
+        <ul>
+          <li><a href="#hero" data-i18n="nav.home">Accueil</a></li>
+          <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+          <li><a href="#gallery" data-i18n="nav.gallery">Galerie</a></li>
+          <li><a href="#about" data-i18n="nav.about">À Propos</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.menu.label">Spécialités</h4>
+        <ul>
+          <li><a href="#menu" data-i18n="footer.sp1">Friture Mixte</a></li>
+          <li><a href="#menu" data-i18n="footer.sp2">Poissons Grillés</a></li>
+          <li><a href="#menu" data-i18n="footer.sp3">Crevettes Royales</a></li>
+          <li><a href="#menu" data-i18n="footer.sp4">Calamars Frits</a></li>
+          <li><a href="#menu" data-i18n="footer.sp5">Cheesecake</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="footer.info">Infos</h4>
+        <ul>
+          <li><a href="#">Casablanca, Maroc</a></li>
+          <li><a href="tel:+212600000000">+212 6 00 00 00 00</a></li>
+          <li><a href="#" data-i18n="footer.hours">Ouvert 7j/7</a></li>
+          <li><a href="#reviews" data-i18n="footer.reviews">Nos Avis</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="footer.copy">© 2024 Snack Amine – Tous droits réservés.</p>
+      <p data-i18n="footer.made">🐟 Fait avec passion à Casablanca</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// TRANSLATIONS
+// ============================================================
+const i18n = {
+  fr: {
+    "nav.home": "Accueil", "nav.menu": "Menu", "nav.gallery": "Galerie",
+    "nav.reviews": "Avis", "nav.about": "À Propos", "nav.contact": "Contact",
+    "hero.badge": "Fruits de Mer Frais · Casablanca",
+    "hero.title1": "Poissons Frais,", "hero.title2": "Saveurs Authentiques",
+    "hero.subtitle": "L'océan dans votre assiette.",
+    "hero.desc": "Depuis des années, Snack Amine vous propose les meilleurs fruits de mer de Casablanca. Friture mixte, poissons grillés, crevettes fraîches — un festin de l'Atlantique.",
+    "hero.cta1": "Voir le Menu", "hero.cta2": "Nous Contacter",
+    "hero.stat1": "Ans d'expérience", "hero.stat2": "Avis Google", "hero.stat3": "Frais chaque jour",
+    "hl.fish.title": "Poissons Frais", "hl.fish.desc": "Arrivage direct chaque matin depuis l'Atlantique. Grillé, frit ou à la vapeur selon votre goût.",
+    "hl.friture.title": "Friture Mixte", "hl.friture.desc": "Notre spécialité maison. Un mélange généreux de crevettes, calamars et poissons dorés.",
+    "hl.shrimp.title": "Crevettes & Spécials", "hl.shrimp.desc": "Crevettes royales fraîches préparées selon les recettes marocaines traditionnelles.",
+    "menu.tag": "Notre Menu", "menu.title": "Découvrez Nos Saveurs",
+    "menu.sub": "Des recettes authentiques, des produits frais, et une passion pour la mer.",
+    "menu.tab.all": "Tous les Plats", "menu.tab.fish": "Poissons",
+    "menu.tab.friture": "Friture", "menu.tab.shrimp": "Crevettes", "menu.tab.desserts": "Desserts",
+    "gallery.tag": "Galerie", "gallery.title": "Une Expérience Visuelle",
+    "gallery.sub": "Chaque plat est une œuvre. Découvrez l'atmosphère de Snack Amine.",
+    "gal.l1":"Plateau de Fruits de Mer","gal.l2":"Crevettes Royales","gal.l3":"Friture Mixte",
+    "gal.l4":"Calamars Grillés","gal.l5":"L'ambiance de Snack Amine","gal.l6":"Cheesecake Maison","gal.l7":"Notre Cuisine",
+    "pop.tag": "Tendances", "pop.title": "Les Plus Commandés",
+    "pop.1.name":"Friture Mixte Grande","pop.1.desc":"La star de la maison",
+    "pop.2.name":"Crevettes Royales","pop.2.desc":"Fraîches de l'Atlantique",
+    "pop.3.name":"Sole Grillée","pop.3.desc":"Légère et savoureuse",
+    "pop.4.name":"Cheesecake Maison","pop.4.desc":"Douceur irrésistible",
+    "pop.5.name":"Calamars Frits","pop.5.desc":"Dorés à la perfection",
+    "rev.tag": "Avis Clients", "rev.title": "Ce Que Disent Nos Clients",
+    "rev.based": "Basé sur 180+ avis Google",
+    "about.tag": "Notre Histoire", "about.title": "L'Âme de l'Atlantique dans Votre Assiette",
+    "about.sub": "Snack Amine est né d'une passion simple: offrir aux Casablancais les meilleurs fruits de mer.",
+    "about.badge": "Ans de passion",
+    "about.p1.title": "Fraîcheur Garantie", "about.p1.desc": "Chaque matin, nous sélectionnons les meilleurs poissons directement auprès des pêcheurs locaux.",
+    "about.p2.title": "Savoir-Faire Marocain", "about.p2.desc": "Des recettes transmises de génération en génération, avec des épices marocaines authentiques.",
+    "about.p3.title": "Passion & Qualité", "about.p3.desc": "Chaque plat est préparé avec le même soin qu'on apporterait à sa propre famille.",
+    "about.cta": "Venez Nous Rendre Visite",
+    "cont.tag":"Contact","cont.title":"Venez Nous Voir","cont.sub":"Nous sommes là pour vous accueillir 7j/7 à Casablanca.",
+    "cont.addr.label":"Adresse","cont.addr.val":"Casablanca, Maroc\nQuartier Hay Hassani",
+    "cont.phone.label":"Téléphone","cont.hours.label":"Horaires d'ouverture",
+    "cont.h.lv":"Lun – Ven","cont.h.sd":"Sam – Dim","cont.eid":"⚠️ Horaires modifiés pendant l'Aïd",
+    "cont.wa":"Commandez sur WhatsApp",
+    "form.title":"Envoyez-nous un Message","form.name":"Votre Nom","form.phone":"Téléphone",
+    "form.subject":"Sujet","form.msg":"Message","form.send":"Envoyer le Message",
+    "form.success":"✅ Message envoyé! Nous vous répondrons bientôt.",
+    "footer.desc":"Le meilleur des fruits de mer à Casablanca. Fraîcheur, authenticité et passion depuis 15 ans.",
+    "footer.nav":"Navigation","footer.menu.label":"Spécialités","footer.info":"Infos",
+    "footer.sp1":"Friture Mixte","footer.sp2":"Poissons Grillés","footer.sp3":"Crevettes Royales",
+    "footer.sp4":"Calamars Frits","footer.sp5":"Cheesecake",
+    "footer.hours":"Ouvert 7j/7","footer.reviews":"Nos Avis",
+    "footer.copy":"© 2024 Snack Amine – Tous droits réservés.",
+    "footer.made":"🐟 Fait avec passion à Casablanca",
+    "banner.text":"🌟 Spécial du Jour: Friture Mixte Géante – Livraison gratuite à Casablanca! 🎣"
+  },
+  en: {
+    "nav.home": "Home", "nav.menu": "Menu", "nav.gallery": "Gallery",
+    "nav.reviews": "Reviews", "nav.about": "About", "nav.contact": "Contact",
+    "hero.badge": "Fresh Seafood · Casablanca",
+    "hero.title1": "Fresh Fish,", "hero.title2": "Authentic Flavors",
+    "hero.subtitle": "The ocean on your plate.",
+    "hero.desc": "For years, Snack Amine has served the finest seafood in Casablanca. Mixed fry, grilled fish, fresh shrimp — an Atlantic feast every visit.",
+    "hero.cta1": "View Menu", "hero.cta2": "Contact Us",
+    "hero.stat1": "Years of experience", "hero.stat2": "Google Reviews", "hero.stat3": "Fresh every day",
+    "hl.fish.title": "Fresh Fish", "hl.fish.desc": "Direct delivery every morning from the Atlantic. Grilled, fried, or steamed to your taste.",
+    "hl.friture.title": "Mixed Fry", "hl.friture.desc": "Our signature dish. A generous mix of shrimp, squid, and perfectly golden fish.",
+    "hl.shrimp.title": "Shrimp & Specials", "hl.shrimp.desc": "Fresh royal shrimp prepared with traditional Moroccan recipes.",
+    "menu.tag": "Our Menu", "menu.title": "Explore Our Flavors",
+    "menu.sub": "Authentic recipes, fresh ingredients, and a passion for the sea.",
+    "menu.tab.all": "All Dishes", "menu.tab.fish": "Fish",
+    "menu.tab.friture": "Fry", "menu.tab.shrimp": "Shrimp", "menu.tab.desserts": "Desserts",
+    "gallery.tag": "Gallery", "gallery.title": "A Visual Experience",
+    "gallery.sub": "Every dish is a work of art. Discover the Snack Amine atmosphere.",
+    "gal.l1":"Seafood Platter","gal.l2":"Royal Shrimp","gal.l3":"Mixed Fry",
+    "gal.l4":"Grilled Squid","gal.l5":"Snack Amine Atmosphere","gal.l6":"Homemade Cheesecake","gal.l7":"Our Kitchen",
+    "pop.tag": "Trending", "pop.title": "Most Ordered",
+    "pop.1.name":"Large Mixed Fry","pop.1.desc":"The house star",
+    "pop.2.name":"Royal Shrimp","pop.2.desc":"Fresh from the Atlantic",
+    "pop.3.name":"Grilled Sole","pop.3.desc":"Light and flavorful",
+    "pop.4.name":"Homemade Cheesecake","pop.4.desc":"Irresistible sweetness",
+    "pop.5.name":"Fried Squid","pop.5.desc":"Perfectly golden",
+    "rev.tag": "Customer Reviews", "rev.title": "What Our Customers Say",
+    "rev.based": "Based on 180+ Google reviews",
+    "about.tag": "Our Story", "about.title": "The Soul of the Atlantic on Your Plate",
+    "about.sub": "Snack Amine was born from a simple passion: offering Casablancans the best seafood.",
+    "about.badge": "Years of passion",
+    "about.p1.title": "Guaranteed Freshness", "about.p1.desc": "Every morning, we select the best fish directly from local fishermen.",
+    "about.p2.title": "Moroccan Expertise", "about.p2.desc": "Recipes passed down through generations, prepared with authentic Moroccan spices.",
+    "about.p3.title": "Passion & Quality", "about.p3.desc": "Every dish is prepared with the same care we'd give our own family.",
+    "about.cta": "Come Visit Us",
+    "cont.tag":"Contact","cont.title":"Come See Us","cont.sub":"We welcome you 7 days a week in Casablanca.",
+    "cont.addr.label":"Address","cont.addr.val":"Casablanca, Morocco\nHay Hassani District",
+    "cont.phone.label":"Phone","cont.hours.label":"Opening Hours",
+    "cont.h.lv":"Mon – Fri","cont.h.sd":"Sat – Sun","cont.eid":"⚠️ Hours may vary during Eid",
+    "cont.wa":"Order on WhatsApp",
+    "form.title":"Send Us a Message","form.name":"Your Name","form.phone":"Phone",
+    "form.subject":"Subject","form.msg":"Message","form.send":"Send Message",
+    "form.success":"✅ Message sent! We'll get back to you soon.",
+    "footer.desc":"The best seafood in Casablanca. Freshness, authenticity, and passion for 15+ years.",
+    "footer.nav":"Navigation","footer.menu.label":"Specialties","footer.info":"Info",
+    "footer.sp1":"Mixed Fry","footer.sp2":"Grilled Fish","footer.sp3":"Royal Shrimp",
+    "footer.sp4":"Fried Squid","footer.sp5":"Cheesecake",
+    "footer.hours":"Open 7 days/week","footer.reviews":"Our Reviews",
+    "footer.copy":"© 2024 Snack Amine – All rights reserved.",
+    "footer.made":"🐟 Made with passion in Casablanca",
+    "banner.text":"🌟 Daily Special: Giant Mixed Fry – Free delivery in Casablanca! 🎣"
+  },
+  ar: {
+    "nav.home": "الرئيسية", "nav.menu": "القائمة", "nav.gallery": "المعرض",
+    "nav.reviews": "التقييمات", "nav.about": "من نحن", "nav.contact": "اتصل بنا",
+    "hero.badge": "مأكولات بحرية طازجة · الدار البيضاء",
+    "hero.title1": "أسماك طازجة،", "hero.title2": "نكهات أصيلة",
+    "hero.subtitle": "البحر في طبقك.",
+    "hero.desc": "منذ سنوات، يقدم سناك أمين أجود المأكولات البحرية في الدار البيضاء. مشكل مقلي، أسماك مشوية، جمبري طازج — وليمة أطلسية في كل زيارة.",
+    "hero.cta1": "عرض القائمة", "hero.cta2": "اتصل بنا",
+    "hero.stat1": "سنوات خبرة", "hero.stat2": "تقييمات جوجل", "hero.stat3": "طازج كل يوم",
+    "hl.fish.title": "أسماك طازجة", "hl.fish.desc": "وصول مباشر كل صباح من المحيط الأطلسي. مشوي أو مقلي أو بالبخار حسب ذوقك.",
+    "hl.friture.title": "مشكل مقلي", "hl.friture.desc": "تخصصنا المنزلي. مزيج سخي من الجمبري والحبار والأسماك المقلية بالكمال.",
+    "hl.shrimp.title": "جمبري وأطباق خاصة", "hl.shrimp.desc": "جمبري ملكي طازج محضر بوصفات مغربية تقليدية أصيلة.",
+    "menu.tag": "قائمتنا", "menu.title": "اكتشف نكهاتنا",
+    "menu.sub": "وصفات أصيلة ومكونات طازجة وشغف بالبحر في كل طبق.",
+    "menu.tab.all": "جميع الأطباق", "menu.tab.fish": "الأسماك",
+    "menu.tab.friture": "المقليات", "menu.tab.shrimp": "الجمبري", "menu.tab.desserts": "الحلويات",
+    "gallery.tag": "المعرض", "gallery.title": "تجربة بصرية",
+    "gallery.sub": "كل طبق تحفة فنية. اكتشف أجواء سناك أمين.",
+    "gal.l1":"طبق المأكولات البحرية","gal.l2":"الجمبري الملكي","gal.l3":"المشكل المقلي",
+    "gal.l4":"الحبار المشوي","gal.l5":"أجواء سناك أمين","gal.l6":"تشيزكيك منزلي","gal.l7":"مطبخنا",
+    "pop.tag": "الأكثر طلباً", "pop.title": "الأطباق الأكثر طلباً",
+    "pop.1.name":"مشكل مقلي كبير","pop.1.desc":"نجم المطعم",
+    "pop.2.name":"جمبري ملكي","pop.2.desc":"طازج من المحيط الأطلسي",
+    "pop.3.name":"سمك موسى مشوي","pop.3.desc":"خفيف ولذيذ",
+    "pop.4.name":"تشيزكيك منزلي","pop.4.desc":"حلاوة لا تقاوم",
+    "pop.5.name":"حبار مقلي","pop.5.desc":"مقلي بالكمال",
+    "rev.tag": "تقييمات العملاء", "rev.title": "ما يقوله عملاؤنا",
+    "rev.based": "استناداً إلى أكثر من 180 تقييم على جوجل",
+    "about.tag": "قصتنا", "about.title": "روح المحيط الأطلسي في طبقك",
+    "about.sub": "وُلد سناك أمين من شغف بسيط: تقديم أجود المأكولات البحرية لأبناء الدار البيضاء.",
+    "about.badge": "سنة شغف",
+    "about.p1.title": "طازج مضمون", "about.p1.desc": "كل صباح نختار أجود الأسماك مباشرة من الصيادين المحليين.",
+    "about.p2.title": "خبرة مغربية", "about.p2.desc": "وصفات متوارثة جيلاً بعد جيل، محضرة بتوابل مغربية أصيلة.",
+    "about.p3.title": "شغف وجودة", "about.p3.desc": "كل طبق يُعدّ بنفس العناية التي نوليها لعائلتنا.",
+    "about.cta": "تفضل بزيارتنا",
+    "cont.tag":"تواصل معنا","cont.title":"تفضل بزيارتنا","cont.sub":"نرحب بك 7 أيام في الأسبوع بالدار البيضاء.",
+    "cont.addr.label":"العنوان","cont.addr.val":"الدار البيضاء، المغرب\nحي الحسني",
+    "cont.phone.label":"الهاتف","cont.hours.label":"ساعات العمل",
+    "cont.h.lv":"الإثنين – الجمعة","cont.h.sd":"السبت – الأحد","cont.eid":"⚠️ ساعات عمل مختلفة خلال العيد",
+    "cont.wa":"اطلب عبر واتساب",
+    "form.title":"أرسل لنا رسالة","form.name":"اسمك","form.phone":"الهاتف",
+    "form.subject":"الموضوع","form.msg":"رسالتك","form.send":"إرسال الرسالة",
+    "form.success":"✅ تم إرسال رسالتك! سنرد عليك قريباً.",
+    "footer.desc":"أفضل المأكولات البحرية في الدار البيضاء. طزاجة وأصالة وشغف منذ أكثر من 15 عاماً.",
+    "footer.nav":"التنقل","footer.menu.label":"التخصصات","footer.info":"معلومات",
+    "footer.sp1":"مشكل مقلي","footer.sp2":"أسماك مشوية","footer.sp3":"جمبري ملكي",
+    "footer.sp4":"حبار مقلي","footer.sp5":"تشيزكيك",
+    "footer.hours":"مفتوح 7 أيام","footer.reviews":"تقييماتنا",
+    "footer.copy":"© 2024 سناك أمين – جميع الحقوق محفوظة.",
+    "footer.made":"🐟 صُنع بشغف في الدار البيضاء",
+    "banner.text":"🌟 عرض اليوم: مشكل مقلي كبير – توصيل مجاني في الدار البيضاء! 🎣"
+  }
+};
+
+// ============================================================
+// MENU DATA
+// ============================================================
+const menuData = [
+  { cat: "poissons", emoji: "🐟", name_fr: "Sole Grillée", name_en: "Grilled Sole", name_ar: "سمك موسى مشوي", sub_fr: "Poisson blanc délicat", sub_en: "Delicate white fish", sub_ar: "سمكة بيضاء رقيقة", desc_fr: "Sole fraîche grillée à la perfection avec citron et herbes.", desc_en: "Fresh sole grilled to perfection with lemon and herbs.", desc_ar: "سمك موسى طازج مشوي بالكمال مع الليمون والأعشاب.", price: 60, popular: true, tag_fr: "Populaire", tag_en: "Popular", tag_ar: "مشهور", grad: "linear-gradient(135deg,#0d3a5c,#0a6060)" },
+  { cat: "poissons", emoji: "🐠", name_fr: "Daurade Royale", name_en: "Royal Sea Bream", name_ar: "دنيس ملكي", sub_fr: "Le roi des poissons", sub_en: "King of fish", sub_ar: "ملك الأسماك", desc_fr: "Daurade entière grillée, aromatisée aux épices marocaines.", desc_en: "Whole grilled bream, seasoned with Moroccan spices.", desc_ar: "دنيس كامل مشوي بالتوابل المغربية الأصيلة.", price: 75, popular: false, grad: "linear-gradient(135deg,#0d2444,#0a6080)" },
+  { cat: "poissons", emoji: "🦈", name_fr: "Sardines Grillées", name_en: "Grilled Sardines", name_ar: "سردين مشوي", sub_fr: "Classique marocain", sub_en: "Moroccan classic", sub_ar: "كلاسيكي مغربي", desc_fr: "Sardines fraîches marinées et grillées au charbon de bois.", desc_en: "Fresh sardines marinated and charcoal grilled.", desc_ar: "سردين طازج متبل ومشوي على الفحم.", price: 35, popular: false, grad: "linear-gradient(135deg,#1a3a0d,#0a5a3a)" },
+  { cat: "friture", emoji: "🍤", name_fr: "Friture Mixte Grande", name_en: "Large Mixed Fry", name_ar: "مشكل مقلي كبير", sub_fr: "Notre spécialité", sub_en: "Our specialty", sub_ar: "تخصصنا", desc_fr: "Crevettes, calamars, poissons et légumes frits dans une huile pure.", desc_en: "Shrimp, squid, fish and vegetables fried in pure oil.", desc_ar: "جمبري وحبار وأسماك وخضروات مقلية بزيت نقي.", price: 55, popular: true, tag_fr: "Best Seller", tag_en: "Best Seller", tag_ar: "الأكثر مبيعاً", grad: "linear-gradient(135deg,#3d1a0a,#6b2e0a)" },
+  { cat: "friture", emoji: "🦑", name_fr: "Calamars Frits", name_en: "Fried Squid", name_ar: "حبار مقلي", sub_fr: "Tendres et croustillants", sub_en: "Tender and crispy", sub_ar: "طري ومقرمش", desc_fr: "Rondelles de calamars panées, servies avec sauce tartare.", desc_en: "Breaded squid rings, served with tartar sauce.", desc_ar: "حلقات حبار مخبوزة مع صلصة التارتار.", price: 45, popular: false, grad: "linear-gradient(135deg,#1a0a3d,#0a2a6b)" },
+  { cat: "friture", emoji: "🍟", name_fr: "Friture de Petits Poissons", name_en: "Small Fish Fry", name_ar: "أسماك صغيرة مقلية", sub_fr: "Croustillant & doré", sub_en: "Crispy & golden", sub_ar: "مقرمش وذهبي", desc_fr: "Un assortiment de petits poissons frits, croustillants et savoureux.", desc_en: "An assortment of small fried fish, crispy and flavorful.", desc_ar: "تشكيلة من الأسماك الصغيرة المقلية، مقرمشة ولذيذة.", price: 40, popular: false, grad: "linear-gradient(135deg,#3d2a0a,#6b4a0a)" },
+  { cat: "crevettes", emoji: "🦐", name_fr: "Crevettes Royales", name_en: "Royal Shrimp", name_ar: "جمبري ملكي", sub_fr: "Fraîches de l'Atlantique", sub_en: "Fresh from Atlantic", sub_ar: "طازج من الأطلسي", desc_fr: "Crevettes royales grillées à l'ail, beurre et herbes fraîches.", desc_en: "Royal shrimp grilled with garlic, butter and fresh herbs.", desc_ar: "جمبري ملكي مشوي بالثوم والزبدة والأعشاب الطازجة.", price: 65, popular: true, tag_fr: "Frais", tag_en: "Fresh", tag_ar: "طازج", grad: "linear-gradient(135deg,#0d2444,#1a4a7a)" },
+  { cat: "crevettes", emoji: "🦞", name_fr: "Gambas à la Plancha", name_en: "Plancha Gambas", name_ar: "جمبري على البلانشا", sub_fr: "Cuisson parfaite", sub_en: "Perfect cooking", sub_ar: "طبخ مثالي", desc_fr: "Gambas juteuses saisies à la plancha avec ail et persil.", desc_en: "Juicy gambas seared on plancha with garlic and parsley.", desc_ar: "جمبري طري على البلانشا مع الثوم والبقدونس.", price: 70, popular: false, grad: "linear-gradient(135deg,#0a1a3d,#2a1a0a)" },
+  { cat: "desserts", emoji: "🍰", name_fr: "Cheesecake Maison", name_en: "Homemade Cheesecake", name_ar: "تشيزكيك منزلي", sub_fr: "Fait maison", sub_en: "Homemade", sub_ar: "صنع منزلي", desc_fr: "Cheesecake crémeux aux fruits rouges, préparé chaque jour.", desc_en: "Creamy cheesecake with red fruits, made fresh daily.", desc_ar: "تشيزكيك كريمي بالفواكه الحمراء، محضر يومياً.", price: 25, popular: true, tag_fr: "Fait Maison", tag_en: "Homemade", tag_ar: "منزلي", grad: "linear-gradient(135deg,#2a1a0a,#6b4a0a)" },
+  { cat: "desserts", emoji: "🍮", name_fr: "Crème Caramel", name_en: "Crème Caramel", name_ar: "كريم كراميل", sub_fr: "Douceur classique", sub_en: "Classic sweetness", sub_ar: "حلاوة كلاسيكية", desc_fr: "Crème caramel onctueuse, recette traditionnelle marocaine.", desc_en: "Smooth crème caramel, traditional Moroccan recipe.", desc_ar: "كريم كراميل ناعم، وصفة مغربية تقليدية.", price: 18, popular: false, grad: "linear-gradient(135deg,#3d2a0a,#5a3a0a)" }
+];
+
+// ============================================================
+// REVIEWS DATA
+// ============================================================
+const reviewsData = [
+  { avatar: "M", name: "Mohammed B.", date: "il y a 2 semaines", stars: 5, text_fr: "Excellent poisson frais ! La friture mixte est incroyable, je reviens chaque semaine. Service rapide et prix corrects.", text_en: "Excellent fresh fish! The mixed fry is incredible, I come back every week. Fast service and fair prices.", text_ar: "أسماك طازجة ممتازة! المشكل المقلي رائع، أعود كل أسبوع. خدمة سريعة وأسعار معقولة.", lang: "fr" },
+  { avatar: "S", name: "Sara E.", date: "il y a 1 mois", stars: 4, text_fr: "Les crevettes royales étaient délicieuses. Ambiance animée mais la nourriture vaut le déplacement !", text_en: "The royal shrimp was delicious. Lively atmosphere but the food is worth the trip!", text_ar: "الجمبري الملكي كان لذيذاً. أجواء حيوية لكن الطعام يستحق الزيارة!", lang: "fr" },
+  { avatar: "K", name: "Karim A.", date: "il y a 3 semaines", stars: 5, text_fr: "Le meilleur snack de Casablanca ! Le cheesecake est à tomber. Je recommande vivement !", text_en: "The best snack in Casablanca! The cheesecake is to die for. Highly recommend!", text_ar: "أفضل سناك في الدار البيضاء! التشيزكيك رائع. أنصح به بشدة!", lang: "fr" },
+  { avatar: "A", name: "Aisha M.", date: "2 months ago", stars: 4, text_fr: "Vraiment bon, les sardines grillées sont excellentes. Endroit authentique.", text_en: "Really good, the grilled sardines are excellent. Authentic spot.", text_ar: "جيد جداً، السردين المشوي ممتاز. مكان أصيل.", lang: "en" },
+  { avatar: "Y", name: "Youssef N.", date: "منذ أسبوع", stars: 5, text_fr: "طازج جداً وبسعر معقول. أفضل مأكولات بحرية في المدينة. سأعود قريباً!", text_en: "Very fresh and at a good price. Best seafood in the city. Will return soon!", text_ar: "طازج جداً وبسعر معقول. أفضل مأكولات بحرية في المدينة. سأعود قريباً!", lang: "ar" },
+  { avatar: "F", name: "Fatima Z.", date: "il y a 2 mois", stars: 3, text_fr: "Bonne nourriture mais l'attente peut être longue. La friture mixte vaut vraiment le coup.", text_en: "Good food but the wait can be long. The mixed fry is really worth it.", text_ar: "طعام جيد لكن الانتظار قد يطول. المشكل المقلي يستحق الانتظار.", lang: "fr" }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentLang = 'fr';
+let isDark = true;
+let activeTab = 'all';
+
+// ============================================================
+// FUNCTIONS
+// ============================================================
+function setLang(lang) {
+  currentLang = lang;
+  const isAr = lang === 'ar';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+  document.body.style.fontFamily = isAr ? "'Tajawal', sans-serif" : "'DM Sans', sans-serif";
+
+  // Update all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (i18n[lang] && i18n[lang][key]) {
+      el.textContent = i18n[lang][key];
+    }
+  });
+
+  // Update lang buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.textContent.trim().toLowerCase() === lang) btn.classList.add('active');
+  });
+
+  // Update banner
+  const bannerKey = 'banner.text';
+  if (i18n[lang][bannerKey]) document.getElementById('bannerText').textContent = i18n[lang][bannerKey];
+
+  // Re-render menu and reviews
+  renderMenu(activeTab);
+  renderReviews();
+}
+
+function toggleTheme() {
+  isDark = !isDark;
+  document.body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+}
+
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+function renderMenu(cat) {
+  activeTab = cat;
+  const grid = document.getElementById('menuGrid');
+  const lang = currentLang;
+  const items = cat === 'all' ? menuData : menuData.filter(i => i.cat === cat);
+  
+  grid.innerHTML = items.map((item, idx) => {
+    const name = item[`name_${lang}`] || item.name_fr;
+    const sub = item[`sub_${lang}`] || item.sub_fr;
+    const desc = item[`desc_${lang}`] || item.desc_fr;
+    const tag = item.popular ? (item[`tag_${lang}`] || item.tag_fr) : '';
+    const catLabels = { poissons: { fr: 'Poissons', en: 'Fish', ar: 'أسماك' }, friture: { fr: 'Friture', en: 'Fry', ar: 'مقليات' }, crevettes: { fr: 'Crevettes', en: 'Shrimp', ar: 'جمبري' }, desserts: { fr: 'Desserts', en: 'Desserts', ar: 'حلويات' } };
+    const catLabel = catLabels[item.cat][lang] || catLabels[item.cat].fr;
+    return `
+    <div class="menu-item visible" style="animation-delay:${idx * 0.06}s">
+      <div class="menu-img-emoji" style="background:${item.grad}">
+        <span style="position:relative;z-index:1;font-size:4.5rem">${item.emoji}</span>
+      </div>
+      <div class="menu-body">
+        <span class="menu-cat-badge">${catLabel}</span>
+        <div class="menu-name">${name}</div>
+        <div class="menu-name-sub">${sub}</div>
+        <div class="menu-desc">${desc}</div>
+        <div class="menu-footer">
+          <span class="menu-price">${item.price} <span>MAD</span></span>
+          ${tag ? `<span class="menu-badge ${item.cat === 'desserts' ? '' : 'popular-badge'}">${tag}</span>` : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderReviews() {
+  const lang = currentLang;
+  const grid = document.getElementById('reviewsGrid');
+  grid.innerHTML = reviewsData.map(r => {
+    const text = r[`text_${lang}`] || r.text_fr;
+    const stars = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+    const dateLabels = { fr: r.date, en: r.date.replace('il y a','').replace('mois','months ago').replace('semaines','weeks ago').replace('semaine','week ago').replace('mois','month ago') || r.date, ar: r.date };
+    return `
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">${r.avatar}</div>
+        <div class="review-meta"><h4>${r.name}</h4><p>${r.date}</p></div>
+      </div>
+      <div class="review-stars">${stars}</div>
+      <p class="review-text">"${text}"</p>
+      <div class="google-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Google Reviews
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    renderMenu(this.dataset.cat);
+  });
+});
+
+// Form submit
+function submitForm() {
+  const success = document.getElementById('formSuccess');
+  success.style.display = 'block';
+  setTimeout(() => success.style.display = 'none', 4000);
+}
+
+// Scroll reveal
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Bubbles
+function createBubbles() {
+  const container = document.getElementById('bubbles');
+  for (let i = 0; i < 18; i++) {
+    const b = document.createElement('div');
+    b.className = 'bubble';
+    const size = 10 + Math.random() * 50;
+    b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:${Math.random()*12}s`;
+    container.appendChild(b);
+  }
+}
+createBubbles();
+
+// Init
+renderMenu('all');
+renderReviews();
+// Apply French as default
+setLang('fr');
+</script>
+</body>
+</html>
